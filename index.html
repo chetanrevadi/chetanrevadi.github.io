@@ -93,21 +93,6 @@
     transition:color .15s ease, background .15s ease;
   }
   nav.routes a:hover{color:var(--text);background:var(--surface-2);}
-  .status-pill{
-    font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-2);
-    border:1px solid var(--border);border-radius:999px;padding:5px 12px;
-    display:flex;align-items:center;gap:7px;white-space:nowrap;
-  }
-  .status-pill .blip{
-    width:7px;height:7px;border-radius:50%;background:var(--accent-2);
-    box-shadow:0 0 0 0 var(--accent-2);
-    animation:pulse 2s ease-out infinite;
-  }
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent-2) 55%, transparent);}
-    70%{box-shadow:0 0 0 7px color-mix(in srgb, var(--accent-2) 0%, transparent);}
-    100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent-2) 0%, transparent);}
-  }
   @media (max-width:720px){ nav.routes{display:none;} }
 
   /* ---------- Hero ---------- */
@@ -158,10 +143,6 @@
 
   /* ---------- Section scaffolding ---------- */
   section{padding:64px 0;border-top:1px solid var(--border);}
-  .route-tag{
-    font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-2);
-    text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:block;
-  }
   h2.h{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;margin-bottom:28px;text-wrap:balance;}
 
   /* about */
@@ -241,8 +222,8 @@
   .contact-box p{color:var(--text-dim);margin-bottom:26px;}
   .contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
   .foot-meta{
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
     margin-top:36px;font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);
+    text-align:center;
   }
 </style>
 </head>
@@ -259,7 +240,6 @@
       <a href="#education">/education</a>
       <a href="#contact">/contact</a>
     </nav>
-    <div class="status-pill"><span class="blip"></span>200 OK — open to work</div>
   </div>
 </header>
 
@@ -300,7 +280,6 @@
 
   <section id="about">
     <div class="wrap">
-      <span class="route-tag">GET /about</span>
       <h2 class="h">Summary</h2>
       <p class="about-text">Software engineer with hands-on experience in <strong>backend development, REST API design, and database-driven applications</strong>, built through engineering internships and full-stack projects. Comfortable across <strong>Node.js, Express.js, FastAPI, Python, SQL, PostgreSQL, MongoDB, Docker</strong> and Git — with a growing focus on <strong>AI-enabled systems</strong>: multi-agent architectures, LLM integration, and production-oriented services. I care about clean code, maintainability, debugging discipline, and systems that scale without falling over.</p>
     </div>
@@ -308,7 +287,6 @@
 
   <section id="experience">
     <div class="wrap">
-      <span class="route-tag">GET /experience</span>
       <h2 class="h">Work Experience</h2>
       <div class="timeline">
         <div class="tl-item">
@@ -340,7 +318,6 @@
 
   <section id="projects">
     <div class="wrap">
-      <span class="route-tag">GET /projects</span>
       <h2 class="h">Projects</h2>
       <div class="proj-grid">
         <div class="card featured">
@@ -375,7 +352,7 @@
         </div>
       </div>
 
-      <div class="more-heading">// more on github.com/chetanrevadi</div>
+      <div class="more-heading">More on GitHub</div>
       <div class="proj-grid">
         <div class="card">
           <div class="card-top"><h3>AI-powdered-RAG</h3>
@@ -425,7 +402,6 @@
 
   <section id="stack">
     <div class="wrap">
-      <span class="route-tag">GET /stack</span>
       <h2 class="h">Skills</h2>
       <div class="skill-groups">
         <div class="skill-row">
@@ -470,7 +446,6 @@
 
   <section id="education">
     <div class="wrap">
-      <span class="route-tag">GET /education</span>
       <h2 class="h">Education</h2>
       <div class="edu-list">
         <div class="edu-item">
@@ -517,10 +492,7 @@
         <a class="btn ghost" href="https://www.linkedin.com/in/chetanrevadi/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
-    <div class="foot-meta">
-      <span>© 2026 Chetankumar G Revadi</span>
-      <span>built with HTML · CSS · JS</span>
-    </div>
+    <div class="foot-meta">© 2026 Chetankumar G Revadi</div>
   </div>
 </footer>
 
