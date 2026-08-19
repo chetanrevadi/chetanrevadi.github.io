@@ -212,6 +212,11 @@
   .edu-item .degree{color:var(--text-dim);font-size:0.92rem;margin-top:2px;}
   .edu-item .score{font-family:var(--font-mono);color:var(--accent);white-space:nowrap;align-self:center;}
 
+  /* certifications */
+  .cert-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px;}
+  .cert-summary .stat-row{border-top:none;padding-top:0;}
+  .cert-chips .skill-chip{background:var(--surface);}
+
   /* contact / footer */
   footer{padding:64px 0 40px;}
   .contact-box{
@@ -238,6 +243,7 @@
       <a href="#projects">/projects</a>
       <a href="#stack">/stack</a>
       <a href="#education">/education</a>
+      <a href="#certifications">/certifications</a>
       <a href="#contact">/contact</a>
     </nav>
   </div>
@@ -469,6 +475,47 @@
           </div>
           <div class="score">75%</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <h2 class="h">Certifications</h2>
+      <div class="cert-summary">
+        <div class="stat-row">
+          <div class="stat"><div class="n">Diamond</div><div class="l">League tier</div></div>
+          <div class="stat"><div class="n">2,893</div><div class="l">points</div></div>
+          <div class="stat"><div class="n">22</div><div class="l">badges earned</div></div>
+        </div>
+        <a class="btn ghost" href="https://www.skills.google/public_profiles/a0ee2652-b579-4f7e-bce7-0a5f0347f8d3" target="_blank" rel="noopener">
+          Google Cloud Skills profile ↗
+        </a>
+      </div>
+      <div class="skill-chips cert-chips">
+        <span class="skill-chip">Implementing Cloud Load Balancing for Compute Engine</span>
+        <span class="skill-chip">Machine Learning Operations (MLOps): Getting Started</span>
+        <span class="skill-chip">Engineer Data for Predictive Modeling with BigQuery ML</span>
+        <span class="skill-chip">Create ML Models with BigQuery ML</span>
+        <span class="skill-chip">Prepare Data for ML APIs on Google Cloud</span>
+        <span class="skill-chip">Implement Cloud Storage and Data Protection Solutions</span>
+        <span class="skill-chip">Implement Event-Driven Messaging and Automation Workflows</span>
+        <span class="skill-chip">The Basics of Google Cloud Compute</span>
+        <span class="skill-chip">Optimize Agent Behavior</span>
+        <span class="skill-chip">Agent Fundamentals</span>
+        <span class="skill-chip">Create Your First Gemini Enterprise Application</span>
+        <span class="skill-chip">Enterprise Agents and Use Cases</span>
+        <span class="skill-chip">Human-Centered AI</span>
+        <span class="skill-chip">Gen AI Agents: Transform Your Organization</span>
+        <span class="skill-chip">Orchestrate Multi-agent Workflows with Gemini Enterprise</span>
+        <span class="skill-chip">Build Your First Agent with Agent Development Kit (ADK)</span>
+        <span class="skill-chip">Build Agents with Agent Development Kit (ADK)</span>
+        <span class="skill-chip">Prompt Design in Agent Platform</span>
+        <span class="skill-chip">Deploy Multi-Agent Systems with Gemini Enterprise Agent Platform</span>
+        <span class="skill-chip">Engineer AI Agents with Agent Development Kit (ADK)</span>
+        <span class="skill-chip">Introduction to Responsible AI</span>
+        <span class="skill-chip">Introduction to Large Language Models</span>
+        <span class="skill-chip">Introduction to Generative AI</span>
       </div>
     </div>
   </section>
