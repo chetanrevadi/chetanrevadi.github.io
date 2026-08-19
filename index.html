@@ -85,7 +85,6 @@
     font-family:var(--font-mono);font-weight:600;font-size:1rem;
     display:flex;align-items:center;gap:8px;
   }
-  .logo .dot{color:var(--accent);}
   nav.routes{display:flex;gap:4px;flex-wrap:wrap;}
   nav.routes a{
     font-family:var(--font-mono);font-size:0.82rem;color:var(--text-dim);
@@ -213,6 +212,7 @@
   .edu-item .score{font-family:var(--font-mono);color:var(--accent);white-space:nowrap;align-self:center;}
 
   /* certifications */
+  .cert-grid{display:flex;flex-direction:column;gap:16px;}
   .cert-more{margin-top:10px;}
   .cert-more summary{
     cursor:pointer;list-style:none;font-family:var(--font-mono);font-size:0.75rem;
@@ -242,15 +242,15 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <div class="logo"><span class="dot">&gt;</span>_ chetankumar</div>
+    <div class="logo">_ chetankumar</div>
     <nav class="routes">
-      <a href="#about">/about</a>
-      <a href="#experience">/experience</a>
-      <a href="#projects">/projects</a>
-      <a href="#stack">/stack</a>
-      <a href="#education">/education</a>
-      <a href="#certifications">/certifications</a>
-      <a href="#contact">/contact</a>
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#stack">stack</a>
+      <a href="#education">education</a>
+      <a href="#certifications">certifications</a>
+      <a href="#contact">contact</a>
     </nav>
   </div>
 </header>
@@ -488,7 +488,7 @@
   <section id="certifications">
     <div class="wrap">
       <h2 class="h">Certifications</h2>
-      <div class="proj-grid">
+      <div class="cert-grid">
         <div class="card featured">
           <div class="card-top">
             <h3>Google Cloud Skills Boost</h3>
