@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chetankumar Revadi — Backend &amp; AI Systems Engineer</title>
+<meta name="description" content="Portfolio of Chetankumar G Revadi — Software Engineer specializing in backend development, REST APIs, and multi-agent AI systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230A0E13'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' fill='%23E3A159' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F5F7;
+    --surface:#FFFFFF;
+    --surface-2:#EBEEF1;
+    --border:#D8DEE4;
+    --text:#16202B;
+    --text-dim:#57677A;
+    --accent:#A6631B;
+    --accent-soft:#A6631B1a;
+    --accent-2:#2F8079;
+    --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --font-sans:'IBM Plex Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
+    --maxw:1080px;
+    --radius:5px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0E13;
+      --surface:#121822;
+      --surface-2:#1A222E;
+      --border:#232D3B;
+      --text:#E7ECF1;
+      --text-dim:#8D9AA8;
+      --accent:#E3A159;
+      --accent-soft:#E3A15926;
+      --accent-2:#5FBDB4;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0E13;
+    --surface:#121822;
+    --surface-2:#1A222E;
+    --border:#232D3B;
+    --text:#E7ECF1;
+    --text-dim:#8D9AA8;
+    --accent:#E3A159;
+    --accent-soft:#E3A15926;
+    --accent-2:#5FBDB4;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  ::selection{background:var(--accent);color:#0A0E13;}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .logo{
+    font-family:var(--font-mono);font-weight:600;font-size:1rem;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{color:var(--accent);}
+  nav.routes{display:flex;gap:4px;flex-wrap:wrap;}
+  nav.routes a{
+    font-family:var(--font-mono);font-size:0.82rem;color:var(--text-dim);
+    padding:6px 10px;border-radius:var(--radius);
+    transition:color .15s ease, background .15s ease;
+  }
+  nav.routes a:hover{color:var(--text);background:var(--surface-2);}
+  .status-pill{
+    font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-2);
+    border:1px solid var(--border);border-radius:999px;padding:5px 12px;
+    display:flex;align-items:center;gap:7px;white-space:nowrap;
+  }
+  .status-pill .blip{
+    width:7px;height:7px;border-radius:50%;background:var(--accent-2);
+    box-shadow:0 0 0 0 var(--accent-2);
+    animation:pulse 2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent-2) 55%, transparent);}
+    70%{box-shadow:0 0 0 7px color-mix(in srgb, var(--accent-2) 0%, transparent);}
+    100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent-2) 0%, transparent);}
+  }
+  @media (max-width:720px){ nav.routes{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 48px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    font-family:var(--font-mono);font-size:0.8rem;letter-spacing:.09em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:18px;
+    display:inline-block;
+  }
+  h1.name{
+    font-size:clamp(2.3rem,5.4vw,3.7rem);font-weight:700;line-height:1.06;
+    text-wrap:balance;margin-bottom:18px;letter-spacing:-.01em;
+  }
+  .hero p.lede{
+    font-size:1.1rem;color:var(--text-dim);max-width:52ch;margin-bottom:30px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px;}
+  .btn{
+    font-family:var(--font-mono);font-size:0.85rem;
+    padding:10px 18px;border-radius:var(--radius);border:1px solid var(--border);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .btn svg{width:15px;height:15px;}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#0A0E13;font-weight:600;}
+  .btn.primary:hover{transform:translateY(-1px);}
+  .btn.ghost{color:var(--text);}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  .stat-row{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--border);padding-top:22px;}
+  .stat{padding-right:28px;margin-right:28px;border-right:1px solid var(--border);}
+  .stat:last-child{border-right:none;margin-right:0;}
+  .stat .n{font-family:var(--font-mono);font-size:1.5rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;}
+  .stat .l{font-size:0.76rem;color:var(--text-dim);margin-top:2px;}
+
+  .hero-visual{
+    aspect-ratio:1/1;max-height:420px;border:1px solid var(--border);
+    border-radius:8px;background:var(--surface);position:relative;overflow:hidden;
+  }
+  .hero-visual canvas{width:100%;height:100%;display:block;}
+  .hero-visual .tag{
+    position:absolute;bottom:12px;left:12px;font-family:var(--font-mono);
+    font-size:0.7rem;color:var(--text-dim);background:color-mix(in srgb, var(--surface) 80%, transparent);
+    padding:4px 8px;border-radius:4px;border:1px solid var(--border);
+  }
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:64px 0;border-top:1px solid var(--border);}
+  .route-tag{
+    font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-2);
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:block;
+  }
+  h2.h{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;margin-bottom:28px;text-wrap:balance;}
+
+  /* about */
+  .about-text{max-width:70ch;color:var(--text-dim);font-size:1.05rem;}
+  .about-text strong{color:var(--text);font-weight:600;}
+
+  /* experience */
+  .timeline{position:relative;padding-left:26px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:40px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:'';position:absolute;left:-30.5px;top:4px;width:9px;height:9px;
+    border-radius:50%;background:var(--accent);border:2px solid var(--bg);
+    box-shadow:0 0 0 1px var(--border);
+  }
+  .tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px;}
+  .tl-role{font-size:1.15rem;font-weight:600;}
+  .tl-org{color:var(--accent);font-weight:500;}
+  .tl-date{font-family:var(--font-mono);font-size:0.8rem;color:var(--text-dim);white-space:nowrap;}
+  .tl-item ul{margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .tl-item li{color:var(--text-dim);font-size:0.96rem;padding-left:18px;position:relative;}
+  .tl-item li::before{content:'→';position:absolute;left:0;color:var(--accent-2);font-family:var(--font-mono);}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:12px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .card-top{display:flex;justify-content:space-between;align-items:start;gap:10px;}
+  .card h3{font-size:1.05rem;font-weight:600;}
+  .card a.ext{color:var(--text-dim);flex-shrink:0;}
+  .card a.ext:hover{color:var(--accent);}
+  .card a.ext svg{width:16px;height:16px;}
+  .card p{color:var(--text-dim);font-size:0.92rem;flex-grow:1;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag-chip{
+    font-family:var(--font-mono);font-size:0.68rem;color:var(--text-dim);
+    background:var(--surface-2);border:1px solid var(--border);
+    padding:3px 8px;border-radius:4px;
+  }
+  .card.featured{border-color:var(--border);}
+  .card.featured .card-top .tag-chip.lang{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
+
+  .more-heading{
+    font-family:var(--font-mono);font-size:0.85rem;color:var(--text-dim);
+    margin:36px 0 16px;padding-top:28px;border-top:1px dashed var(--border);
+  }
+
+  /* skills */
+  .skill-groups{display:flex;flex-direction:column;gap:22px;}
+  .skill-row{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start;}
+  @media (max-width:640px){ .skill-row{grid-template-columns:1fr;gap:8px;} }
+  .skill-cat{font-family:var(--font-mono);font-size:0.8rem;color:var(--text-dim);padding-top:6px;}
+  .skill-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-chip{
+    font-size:0.86rem;padding:6px 12px;border-radius:4px;
+    border:1px solid var(--border);background:var(--surface);
+  }
+
+  /* education */
+  .edu-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+  .edu-item{display:flex;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-item .school{font-weight:600;}
+  .edu-item .degree{color:var(--text-dim);font-size:0.92rem;margin-top:2px;}
+  .edu-item .score{font-family:var(--font-mono);color:var(--accent);white-space:nowrap;align-self:center;}
+
+  /* contact / footer */
+  footer{padding:64px 0 40px;}
+  .contact-box{
+    text-align:center;padding:56px 24px;border:1px solid var(--border);border-radius:8px;
+    background:var(--surface);
+  }
+  .contact-box h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:12px;text-wrap:balance;}
+  .contact-box p{color:var(--text-dim);margin-bottom:26px;}
+  .contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+  .foot-meta{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    margin-top:36px;font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot">&gt;</span>_ chetankumar</div>
+    <nav class="routes">
+      <a href="#about">/about</a>
+      <a href="#experience">/experience</a>
+      <a href="#projects">/projects</a>
+      <a href="#stack">/stack</a>
+      <a href="#education">/education</a>
+      <a href="#contact">/contact</a>
+    </nav>
+    <div class="status-pill"><span class="blip"></span>200 OK — open to work</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Software Engineer — Backend &amp; AI Systems</span>
+        <h1 class="name">Chetankumar G Revadi</h1>
+        <p class="lede">I design backend services, REST APIs, and multi-agent AI systems — from JWT-secured MVC platforms to agent-to-agent pipelines wired together over JSON-RPC. Currently building at Wipro.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="mailto:revadichetan987@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+            Email me
+          </a>
+          <a class="btn ghost" href="https://github.com/chetanrevadi" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1-1.5-1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.3 1.1 2.9.9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .3.3.6 1 .6 2v2.9c0 .3.2.6.7.5 3.9-1.3 6.8-5.1 6.8-9.6C22 6.6 17.5 2 12 2Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/chetanrevadi/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.02 2 2 0 0 1 4 .02ZM3.24 8.5h3.4V21h-3.4V8.5Zm6.2 0h3.26v1.71h.05c.45-.86 1.56-1.77 3.22-1.77 3.45 0 4.08 2.27 4.08 5.22V21h-3.4v-6.13c0-1.46-.03-3.34-2.04-3.34-2.04 0-2.35 1.6-2.35 3.24V21h-3.4V8.5Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="n">10%</div><div class="l">ML accuracy gain</div></div>
+          <div class="stat"><div class="n">25%</div><div class="l">A2A latency cut</div></div>
+          <div class="stat"><div class="n">40%</div><div class="l">faster page loads</div></div>
+          <div class="stat"><div class="n">8.23</div><div class="l">CGPA, AI &amp; ML</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <canvas id="net" aria-hidden="true"></canvas>
+        <span class="tag">agent-to-agent · JSON-RPC</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <span class="route-tag">GET /about</span>
+      <h2 class="h">Summary</h2>
+      <p class="about-text">Software engineer with hands-on experience in <strong>backend development, REST API design, and database-driven applications</strong>, built through engineering internships and full-stack projects. Comfortable across <strong>Node.js, Express.js, FastAPI, Python, SQL, PostgreSQL, MongoDB, Docker</strong> and Git — with a growing focus on <strong>AI-enabled systems</strong>: multi-agent architectures, LLM integration, and production-oriented services. I care about clean code, maintainability, debugging discipline, and systems that scale without falling over.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <span class="route-tag">GET /experience</span>
+      <h2 class="h">Work Experience</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-head">
+            <div><span class="tl-role">AI Intern</span> · <span class="tl-org">Wipro Limited</span></div>
+            <div class="tl-date">Jan 2026 – Jun 2026</div>
+          </div>
+          <ul>
+            <li>Designed and developed a modular multi-agent backend system for asset lifecycle management, automating manual scheduling through service-oriented architecture and rule-driven execution.</li>
+            <li>Integrated supervised ML models into the application pipeline, improving prediction accuracy by 10% over the previous rule-based baseline.</li>
+            <li>Engineered an agent-to-agent communication layer using JSON-RPC and A2A protocols, reducing inter-agent message round-trip time by 25% through tighter API contracts.</li>
+            <li>Applied API design, modular architecture, performance optimization, and AI-assisted development practices to build maintainable backend workflows.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head">
+            <div><span class="tl-role">Web Development Intern</span></div>
+            <div class="tl-date">Jun 2024 – Aug 2024</div>
+          </div>
+          <ul>
+            <li>Developed and tested responsive web applications with HTML, CSS, and JavaScript, improving user engagement by 25% and cutting page load time by 40% through code optimization.</li>
+            <li>Refactored frontend functionality into reusable modular components, enabling 30% faster feature expansion.</li>
+            <li>Debugged application issues and optimized components based on functional requirements and user feedback.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <span class="route-tag">GET /projects</span>
+      <h2 class="h">Projects</h2>
+      <div class="proj-grid">
+        <div class="card featured">
+          <div class="card-top">
+            <h3>E-Commerce Platform</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/e-commerce" target="_blank" rel="noopener" aria-label="View on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <p>Full-stack app with a Node.js/Express backend, MongoDB, REST APIs, React frontend, and an admin portal. JWT-based auth for customers and admins, modular MVC-style architecture for product catalog and cart workflows.</p>
+          <div class="tags"><span class="tag-chip lang">JavaScript</span><span class="tag-chip">Node.js</span><span class="tag-chip">MongoDB</span><span class="tag-chip">React</span><span class="tag-chip">JWT</span></div>
+        </div>
+        <div class="card featured">
+          <div class="card-top">
+            <h3>AI-Powered Form Builder</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/assement" target="_blank" rel="noopener" aria-label="View on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <p>REST APIs for form creation, CRUD, version history, analytics, AI generation, and audit logging, with refresh-token auth and RBAC. A multi-agent pipeline handles generation, validation, and UX recommendations.</p>
+          <div class="tags"><span class="tag-chip lang">Python</span><span class="tag-chip">RBAC</span><span class="tag-chip">Multi-Agent</span><span class="tag-chip">REST</span></div>
+        </div>
+        <div class="card featured">
+          <div class="card-top">
+            <h3>House Price Prediction</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/house-price-prediction" target="_blank" rel="noopener" aria-label="View on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <p>Flask ML app for real-time price prediction using a Random Forest model, with model-performance monitoring, data-drift detection, and automated retraining triggers.</p>
+          <div class="tags"><span class="tag-chip lang">Python</span><span class="tag-chip">Flask</span><span class="tag-chip">scikit-learn</span></div>
+        </div>
+      </div>
+
+      <div class="more-heading">// more on github.com/chetanrevadi</div>
+      <div class="proj-grid">
+        <div class="card">
+          <div class="card-top"><h3>AI-powdered-RAG</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/AI-powdered-RAG" target="_blank" rel="noopener" aria-label="View on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p>Retrieval-augmented generation pipeline for grounded LLM question answering.</p>
+          <div class="tags"><span class="tag-chip">Python</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>AI Travel Planner</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/AI-travel-planner" target="_blank" rel="noopener" aria-label="View on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p>AI-assisted itinerary planning tool built around LLM-driven recommendations.</p>
+          <div class="tags"><span class="tag-chip">Python</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>Retail Sales Analysis &amp; Forecasting</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/Retail-Sales-Analysis-and-Forecasting" target="_blank" rel="noopener" aria-label="View on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p>End-to-end retail analytics system with forecasting, dashboards, and SQL pipelines.</p>
+          <div class="tags"><span class="tag-chip">Python</span><span class="tag-chip">SQL</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>FinAi — FinanceGPT</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/FinAi" target="_blank" rel="noopener" aria-label="View on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p>LLM-powered assistant for finance-related queries and insights.</p>
+          <div class="tags"><span class="tag-chip">Python</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>Flood Prediction</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/flood-pridiction" target="_blank" rel="noopener" aria-label="View on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p>Flood prediction using satellite imagery and machine learning.</p>
+          <div class="tags"><span class="tag-chip">HTML</span><span class="tag-chip">ML</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>Auto Spare Parts System</h3>
+            <a class="ext" href="https://github.com/chetanrevadi/auto-spare-parts-system" target="_blank" rel="noopener" aria-label="View on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p>Management system for tracking and handling auto spare parts inventory.</p>
+          <div class="tags"><span class="tag-chip">CSS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <span class="route-tag">GET /stack</span>
+      <h2 class="h">Skills</h2>
+      <div class="skill-groups">
+        <div class="skill-row">
+          <div class="skill-cat">Programming</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Python</span><span class="skill-chip">JavaScript</span><span class="skill-chip">C++</span><span class="skill-chip">OOP</span><span class="skill-chip">Data Structures &amp; Algorithms</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Backend &amp; APIs</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Node.js</span><span class="skill-chip">Express.js</span><span class="skill-chip">FastAPI</span><span class="skill-chip">Flask</span><span class="skill-chip">REST APIs</span><span class="skill-chip">JSON-RPC</span><span class="skill-chip">Middleware</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Databases</div>
+          <div class="skill-chips">
+            <span class="skill-chip">SQL</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">MySQL</span><span class="skill-chip">MongoDB</span><span class="skill-chip">Mongoose</span><span class="skill-chip">SQLAlchemy</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Cloud &amp; DevOps</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Google Cloud Platform</span><span class="skill-chip">Vertex AI</span><span class="skill-chip">Docker</span><span class="skill-chip">Git</span><span class="skill-chip">GitHub</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">AI Engineering</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Machine Learning</span><span class="skill-chip">LLMs</span><span class="skill-chip">RAG</span><span class="skill-chip">Agentic AI</span><span class="skill-chip">Multi-Agent Systems</span><span class="skill-chip">A2A Protocol</span><span class="skill-chip">Prompt Engineering</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Frontend</div>
+          <div class="skill-chips">
+            <span class="skill-chip">React</span><span class="skill-chip">Next.js</span><span class="skill-chip">HTML</span><span class="skill-chip">CSS</span><span class="skill-chip">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <span class="route-tag">GET /education</span>
+      <h2 class="h">Education</h2>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div>
+            <div class="school">BMS Institute of Technology &amp; Management</div>
+            <div class="degree">BE, Artificial Intelligence and Machine Learning · 2022 – 2026</div>
+          </div>
+          <div class="score">CGPA 8.23</div>
+        </div>
+        <div class="edu-item">
+          <div>
+            <div class="school">Department of Pre-University Education</div>
+            <div class="degree">Class 12 · 2022</div>
+          </div>
+          <div class="score">83%</div>
+        </div>
+        <div class="edu-item">
+          <div>
+            <div class="school">Karnataka Secondary Education Examination Board</div>
+            <div class="degree">Class 10 · 2020</div>
+          </div>
+          <div class="score">75%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's build something.</h2>
+      <p>Open to backend and AI-engineering roles — reach out any time.</p>
+      <div class="contact-actions">
+        <a class="btn primary" href="mailto:revadichetan987@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+          revadichetan987@gmail.com
+        </a>
+        <a class="btn ghost" href="tel:+919606331151">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+          +91 96063 31151
+        </a>
+        <a class="btn ghost" href="https://github.com/chetanrevadi" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/chetanrevadi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Chetankumar G Revadi</span>
+      <span>built with HTML · CSS · JS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Agent-to-agent network animation
+  (function(){
+    var canvas = document.getElementById('net');
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w, h, dpr;
+    var nodes = [];
+    var NODE_COUNT = 9;
+
+    function getAccent(){
+      return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#E3A159';
+    }
+    function getAccent2(){
+      return getComputedStyle(document.documentElement).getPropertyValue('--accent-2').trim() || '#5FBDB4';
+    }
+    function getBorder(){
+      return getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#232D3B';
+    }
+
+    function resize(){
+      var rect = canvas.parentElement.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width; h = rect.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+
+    function initNodes(){
+      nodes = [];
+      for(var i=0;i<NODE_COUNT;i++){
+        nodes.push({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          vx: (Math.random()-0.5)*0.15,
+          vy: (Math.random()-0.5)*0.15,
+          r: 2.5 + Math.random()*2,
+          hub: i===0
+        });
+      }
+    }
+
+    function step(){
+      ctx.clearRect(0,0,w,h);
+      var accent = getAccent(), accent2 = getAccent2(), border = getBorder();
+
+      nodes.forEach(function(n){
+        n.x += n.vx; n.y += n.vy;
+        if(n.x<10||n.x>w-10) n.vx*=-1;
+        if(n.y<10||n.y>h-10) n.vy*=-1;
+      });
+
+      for(var i=0;i<nodes.length;i++){
+        for(var j=i+1;j<nodes.length;j++){
+          var a=nodes[i], b=nodes[j];
+          var dx=a.x-b.x, dy=a.y-b.y;
+          var dist=Math.sqrt(dx*dx+dy*dy);
+          var maxDist = Math.max(w,h)*0.42;
+          if(dist<maxDist){
+            ctx.strokeStyle = border;
+            ctx.globalAlpha = 1 - dist/maxDist;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      nodes.forEach(function(n,i){
+        ctx.beginPath();
+        ctx.fillStyle = i===0 ? accent : accent2;
+        ctx.arc(n.x,n.y,n.hub?4.5:n.r,0,Math.PI*2);
+        ctx.fill();
+      });
+
+      if(!reduceMotion) requestAnimationFrame(step);
+    }
+
+    resize(); initNodes();
+    window.addEventListener('resize', function(){ resize(); initNodes(); });
+    if(reduceMotion){ step(); } else { requestAnimationFrame(step); }
+  })();
+</script>
+</body>
+</html>
